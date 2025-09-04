@@ -1,0 +1,82 @@
+﻿<Window x:Class="MineSweeperGame.View.MineSweeperWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MineSweeperGame.View"
+        mc:Ignorable="d"
+        Title="Aknakereső" Height="760" Width="1000"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Label Content="{Binding CurrentPlayerText}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" Grid.Row="1" FontSize="20"/>
+        <Viewbox Grid.Row="1" Width="720" Height="720" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+            <ItemsControl ItemsSource="{Binding Fields}" Width="720" Height="720">
+                <ItemsControl.Resources>
+                    <Style x:Key="buttonStyle" TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Rectangle Fill="Gray" Stroke="Black"/>
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCovered}" Value="false">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Grid>
+                                                <Rectangle Fill="White" Stroke="Black"/>
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Resources>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel FlowDirection="LeftToRight" ItemHeight="{Binding OneTileSize}" ItemWidth="{Binding OneTileSize}" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Command="{Binding FieldChangeCommand}" CommandParameter="{Binding}" Style="{StaticResource buttonStyle}">
+                            <Button.Content>
+                                <TextBlock FontSize="20">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Setter Property="FontSize" Value="20"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCovered}" Value="False">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                    <TextBlock.Text>
+                                        <Binding Path="Content"/>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Button.Content>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Viewbox>
+        <Button Content="Játék betöltése" Command="{Binding LoadGameCommand}" Width="245" Height="50" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10,0,0,10" Grid.Row="1" FontSize="20"/>
+        <Button Content="Játék mentése" Command="{Binding SaveGameCommand}" Width="245" Height="50" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10,0,0,70" Grid.Row="1" FontSize="20"/>
+        <Button Content="Új játék (méretválasztás)" Command="{Binding NewGameWindowOpenCommand}" Width="245" Height="50" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10,0,0,130" Grid.Row="1" FontSize="20"/>
+    </Grid>
+</Window>
